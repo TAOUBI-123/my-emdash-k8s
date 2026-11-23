@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: emdash-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: emdash-app
+  template:
+    metadata:
+      labels:
+        app: emdash-app
+    spec:
+      containers:
+        - name: emdash
+          image: emdash-k8s:v1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 4321
+          envFrom:
+            - secretRef:
+                name: emdash-secrets
+          resources:
+            requests:
+              memory: "384Mi"
+              cpu: "250m"
+            limits:
+              memory: "768Mi"
+              cpu: "1000m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: emdash-service
+spec:
+  type: NodePort
+  selector:
+    app: emdash-app
+  ports:
+    - port: 4321
+      targetPort: 4321

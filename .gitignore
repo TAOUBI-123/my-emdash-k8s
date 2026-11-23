@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.emdash/
+uploads/
+.env
+*.db
+.DS_Store
+k8s/01-secrets.yaml
