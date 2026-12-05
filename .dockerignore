@@ -1,0 +1,10 @@
+.git
+node_modules
+dist
+.astro
+.emdash
+uploads
+.env
+.env.*
+*.db
+k8s
