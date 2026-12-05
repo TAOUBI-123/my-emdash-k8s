@@ -1,22 +1,28 @@
-FROM node:22-slim AS builder
+FROM node:22-slim AS base
 WORKDIR /app
-COPY package*.json ./
+
+FROM base AS builder
+COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
 ARG EMDASH_SITE_URL=http://localhost:4321
-ENV EMDASH_SITE_URL=$EMDASH_SITE_URL
 RUN npm run build
 
-FROM node:22-slim AS runner
-WORKDIR /app
-ENV NODE_ENV=production
-ENV HOST=0.0.0.0
-ENV PORT=4321
+FROM base AS production-deps
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+
+FROM base AS runner
+ENV NODE_ENV=production \
+    HOST=0.0.0.0 \
+    PORT=4321
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/.emdash ./.emdash
 COPY --from=builder /app/seed ./seed
-COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/package.json ./
-RUN mkdir -p /app/uploads
+COPY --from=production-deps /app/node_modules ./node_modules
+RUN install -d -o node -g node /app/uploads /app/node_modules/.astro/sessions
+
+USER node
 EXPOSE 4321
 CMD ["node", "./dist/server/entry.mjs"]

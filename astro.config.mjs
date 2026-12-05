@@ -22,7 +22,7 @@ export default defineConfig({
 	integrations: [
 		react(),
 		emdash({
-			database: postgres(),
+			database: postgres({}),
 			storage: local({
 				directory: "./uploads",
 				baseUrl: "/_emdash/api/media/file",
