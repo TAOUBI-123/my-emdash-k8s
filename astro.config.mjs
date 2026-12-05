@@ -1,7 +1,7 @@
 import node from "@astrojs/node";
 import react from "@astrojs/react";
 import { defineConfig, fontProviders } from "astro/config";
-import emdash, { local } from "emdash/astro";
+import emdash, { s3 } from "emdash/astro";
 import { postgres } from "emdash/db";
 import { Features } from "lightningcss";
 
@@ -23,10 +23,7 @@ export default defineConfig({
 		react(),
 		emdash({
 			database: postgres({}),
-			storage: local({
-				directory: "./uploads",
-				baseUrl: "/_emdash/api/media/file",
-			}),
+			storage: s3(),
 		}),
 	],
 	fonts: [
