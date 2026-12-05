@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: emdash
-          image: emdash-k8s:v1
+          image: emdash-k8s:node26
           imagePullPolicy: Never
           ports:
             - containerPort: 4321
