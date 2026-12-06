@@ -14,13 +14,30 @@ spec:
     spec:
       containers:
         - name: emdash
-          image: emdash-k8s:node26
+          image: emdash-k8s:garage-v1
           imagePullPolicy: Never
           ports:
             - containerPort: 4321
           envFrom:
             - secretRef:
                 name: emdash-secrets
+          env:
+            - name: S3_ENDPOINT
+              value: "http://garage:3900"
+            - name: S3_BUCKET
+              value: "emdash-media"
+            - name: S3_REGION
+              value: "garage"
+            - name: S3_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: garage-bootstrap
+                  key: GARAGE_DEFAULT_ACCESS_KEY
+            - name: S3_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: garage-bootstrap
+                  key: GARAGE_DEFAULT_SECRET_KEY
           resources:
             requests:
               memory: "384Mi"
