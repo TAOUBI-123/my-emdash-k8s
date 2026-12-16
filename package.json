@@ -21,6 +21,7 @@
     "@aws-sdk/s3-request-presigner": "^3.1185.0",
     "astro": "^7.3.2",
     "emdash": "^1.5.0",
+    "ioredis": "^5.11.1",
     "pg": "^8.23.1",
     "react": "19.2.4",
     "react-dom": "19.2.4"
